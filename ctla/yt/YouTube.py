@@ -34,8 +34,10 @@ class YouTube:
     def __init__(self):
         log.info('Initializing YouTube API…')
         # Obtain Credentials
-        self.credentials = oauth.load_credentials()
-        if self.credentials is None:
+        creds = oauth.load_credentials()
+        if creds is not None:
+            self.credentials = creds
+        else:
             self.credentials = oauth.authorize()
 
         # Create client
@@ -90,6 +92,16 @@ class YouTube:
         active_response = self._live_broadcasts.list(part=DEFAULT_PART, maxResults=50,
                                                      broadcastStatus='active').execute()
         return upcoming_response['items'] + active_response['items']
+
+    def get_completed_broadcasts(self) -> list[LiveBroadcast]:
+        """
+        Return all scheduled and active broadcasts
+        """
+        log.info('Collecting broadcasts from YouTube…')
+        # Get upcoming and active broadcasts
+        completed_response = self._live_broadcasts.list(part=DEFAULT_PART, maxResults=50,
+                                                        broadcastStatus='completed').execute()
+        return completed_response['items']
 
     def get_broadcast_with_id(self, br_id: str) -> Optional[LiveBroadcast]:
         """

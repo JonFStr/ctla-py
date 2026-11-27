@@ -1,0 +1,12 @@
+services:
+  tools:
+    build:
+      context: .
+      dockerfile: tools.Dockerfile
+    restart: unless-stopped
+    init: true
+    command: 'sh -c "ln -s -f /usr/src/tools/auszeit_unlisted.py /etc/periodic/monthly/auszeit_unlisted.py && exec crond -f"'
+    volumes:
+      - ./ctla_config.json:/app/ctla_config.json
+      - ./client_secrets.json:/app/client_secrets.json
+      - ./youtube_credentials.json:/app/youtube_credentials.json
