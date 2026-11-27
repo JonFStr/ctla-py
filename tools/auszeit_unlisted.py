@@ -8,6 +8,7 @@ from datetime import timezone
 import config
 from yt.YouTube import YouTube
 
+logging.basicConfig(level=logging.INFO)
 log = logging.getLogger(__name__)
 
 TITLE_PART = 'Auszeit-Gottesdienst'  # Filter string for broadcasts
