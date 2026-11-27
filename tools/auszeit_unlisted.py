@@ -1,4 +1,4 @@
-#!python -u
+#!/usr/local/bin/python -u
 # Make all "Auszeit"-VODs unlisted after 3 months
 import datetime
 import logging
